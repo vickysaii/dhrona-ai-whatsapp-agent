@@ -143,8 +143,7 @@ dhrona-ai-whatsapp-agent/
 │   │   └── test_webhook.py            # Webhook and agent test cases
 │   ├── database.sql                   # Supabase schema, tables, and match_documents function
 │   ├── requirements.txt               # Backend Python dependencies
-│   ├── Dockerfile                     # Backend container image
-│   └── .env.example                   # Backend environment template
+│   └── Dockerfile                     # Backend container image
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -181,7 +180,7 @@ dhrona-ai-whatsapp-agent/
 
 ### Backend `.env`
 
-Create `backend/.env` (refer to `backend/.env.example`):
+Create `backend/.env`:
 
 ```env
 # Application Settings
@@ -302,7 +301,10 @@ npm run dev
 
 You can launch the backend and Redis together using Docker Compose:
 
+Docker Compose reads its settings from a `.env` file in the **project root**, so copy your `backend/.env` there first.
+
 ```bash
+cp backend/.env .env
 cd docker
 docker compose up --build -d
 ```
@@ -314,25 +316,27 @@ docker compose up --build -d
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
 | `GET` | `/` | Health check & API info | No |
-| `GET` | `/api/v1/webhook` | Meta WhatsApp webhook verification challenge | No |
-| `POST` | `/api/v1/webhook` | Meta WhatsApp incoming event handler | No |
-| `POST` | `/api/v1/chat/` | Test agent prompt & RAG pipeline directly | No |
-| `POST` | `/api/v1/auth/login` | Admin login & JWT token generation | No |
-| `POST` | `/api/v1/auth/register` | Create an admin user | No |
-| `GET` | `/api/v1/auth/me` | Current authenticated admin profile | Yes |
-| `POST` | `/api/v1/kb/upload` | Upload & index documents (PDF, DOCX, CSV, TXT) | Yes |
-| `GET` | `/api/v1/kb/files` | List all uploaded knowledge documents | Yes |
-| `DELETE` | `/api/v1/kb/files/{file_id}`| Delete a document and its indexed vectors | Yes |
-| `GET` | `/api/v1/conversations` | List all customer chat sessions | Yes |
-| `GET` | `/api/v1/conversations/{session_id}/messages` | Get chat history for a session | Yes |
-| `POST` | `/api/v1/conversations/{session_id}/takeover` | Toggle human agent takeover flag | Yes |
-| `GET` | `/api/v1/conversations/system/logs` | View RAG retrieval logs & latencies | Yes |
-| `GET` | `/api/v1/dashboard/metrics` | Retrieve summary metrics for the dashboard | Yes |
-| `GET` | `/api/v1/dashboard/recent-activity`| List recent customer interactions | Yes |
-| `GET` | `/api/v1/settings/business` | Get business profile configuration | Yes |
-| `PUT` | `/api/v1/settings/business` | Update business profile configuration | Yes |
-| `GET` | `/api/v1/settings/prompt` | Get AI system prompt & parameters | Yes |
-| `PUT` | `/api/v1/settings/prompt` | Update AI system prompt & parameters | Yes |
+| `GET` | `/api/v1/webhook` | WhatsApp webhook verification | No |
+| `POST` | `/api/v1/webhook` | Incoming WhatsApp messages | No |
+| `POST` | `/api/v1/chat/` | Test the agent directly | No |
+| `POST` | `/api/v1/auth/login` | Admin login | No |
+| `POST` | `/api/v1/auth/logout` | Admin logout | Yes |
+| `GET` | `/api/v1/kb/documents` | List knowledge documents | Yes |
+| `POST` | `/api/v1/kb/upload` | Upload a document (PDF, DOCX, CSV, TXT) | Yes |
+| `DELETE` | `/api/v1/kb/documents/{file_id}` | Delete a document | Yes |
+| `POST` | `/api/v1/kb/reindex` | Re-index all documents | Yes |
+| `GET` | `/api/v1/conversations` | List chat sessions | Yes |
+| `GET` | `/api/v1/conversations/{session_id}/messages` | Chat history | Yes |
+| `POST` | `/api/v1/conversations/{session_id}/takeover` | Turn human takeover on or off | Yes |
+| `GET` | `/api/v1/conversations/system/logs` | Retrieval logs and response times | Yes |
+| `GET` | `/api/v1/dashboard/metrics` | Dashboard numbers | Yes |
+| `GET` | `/api/v1/settings` | Business and AI settings | Yes |
+| `PUT` | `/api/v1/settings/business` | Update business profile | Yes |
+| `PUT` | `/api/v1/settings/prompt` | Update AI prompt settings | Yes |
+| `GET` / `POST` | `/api/v1/settings/faqs` | List or add FAQs | Yes |
+| `DELETE` | `/api/v1/settings/faqs/{faq_id}` | Delete a FAQ | Yes |
+
+> **Before going live:** the backend creates a default admin account on first start (see `backend/app/api/v1/endpoints/auth.py`). Change its email and password, and protect or remove the open `/api/v1/chat/` test endpoint.
 
 ---
 
@@ -383,4 +387,4 @@ GitHub: [@vickysaii](https://github.com/vickysaii)
 
 ## ⭐ If you like this project
 
-Give it a ⭐ on [GitHub](https://github.com/vickysaii/dhrona-ai-whatsapp-agent)!
+Give it a ⭐ on [GitHub](https://github.com/vickysaii/dhrona-ai-whatsapp-agent)!
