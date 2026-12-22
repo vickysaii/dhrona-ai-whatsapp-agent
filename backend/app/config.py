@@ -49,6 +49,10 @@ class Settings(BaseSettings):
 
     SETTINGS_ID: str = "default"
 
+    # First admin account. Leave empty to skip creating one.
+    ADMIN_EMAIL: str = ""
+    ADMIN_PASSWORD: str = ""
+
     model_config = SettingsConfigDict(
         env_file=os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

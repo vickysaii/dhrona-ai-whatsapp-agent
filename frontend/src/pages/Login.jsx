@@ -6,8 +6,8 @@ import { Bot, Mail, Lock, Eye, EyeOff, Zap } from 'lucide-react'
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('admin@business.com')
-  const [password, setPassword] = useState('adminpassword')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')

@@ -213,6 +213,10 @@ REDIS_DB=0
 JWT_SECRET="generate-a-secure-random-string"
 JWT_ALGORITHM="HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+# First admin account (created on startup if it does not exist)
+ADMIN_EMAIL="you@yourbusiness.com"
+ADMIN_PASSWORD="use-a-long-unique-password"
 ```
 
 ### Frontend `.env`
@@ -336,7 +340,7 @@ docker compose up --build -d
 | `GET` / `POST` | `/api/v1/settings/faqs` | List or add FAQs | Yes |
 | `DELETE` | `/api/v1/settings/faqs/{faq_id}` | Delete a FAQ | Yes |
 
-> **Before going live:** the backend creates a default admin account on first start (see `backend/app/api/v1/endpoints/auth.py`). Change its email and password, and protect or remove the open `/api/v1/chat/` test endpoint.
+> **Before going live:** set `ADMIN_EMAIL` and `ADMIN_PASSWORD`, and protect or remove the open `/api/v1/chat/` test endpoint. If you ran an older version, delete or change the `admin@business.com` account in your database.
 
 ---
 

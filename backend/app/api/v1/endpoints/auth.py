@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, status, Depends
+from app.config import settings
 from app.schemas.auth import UserLogin, Token
 from app.repositories.db_repo import DatabaseRepository
 from app.utils.security import (
@@ -13,24 +14,22 @@ router = APIRouter()
 
 def ensure_default_admin_exists():
     """
-    Checks if any admin exists in the system.
-    If none exists, create the default administrator.
+    Creates the first admin from ADMIN_EMAIL and ADMIN_PASSWORD.
+    Does nothing if either is not set, or if that account already exists.
     """
+    email = settings.ADMIN_EMAIL
+    password = settings.ADMIN_PASSWORD
+    if not email or not password:
+        return
+
     try:
-        user = DatabaseRepository.get_user_by_email("admin@business.com")
-
-        if not user:
-            print("[AUTH] No admin found. Creating default admin...")
-
-            hashed = hash_password("adminpassword")
-
+        if not DatabaseRepository.get_user_by_email(email):
             DatabaseRepository.create_user(
-                email="admin@business.com",
-                password_hash=hashed,
+                email=email,
+                password_hash=hash_password(password),
                 role="admin",
             )
-
-            print("[AUTH] Default admin created successfully.")
+            print("[AUTH] Admin account created.")
 
     except Exception as e:
         print(f"[AUTH] Failed to seed admin: {e}")
